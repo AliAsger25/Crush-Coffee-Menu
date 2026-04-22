@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - The Crush Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body class="dashboard-body">
+    
+    <!-- Mobile Header -->
+    <header class="mobile-admin-header">
+        <h2>Admin Dashboard</h2>
+        <button id="sidebarToggle" class="sidebar-toggle"><i class='bx bx-menu'></i></button>
+    </header>
+
+    <div class="dashboard-wrapper">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Crush Admin</h2>
+                <button id="closeSidebar" class="close-sidebar"><i class='bx bx-x'></i></button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-view="dishes"><i class='bx bx-restaurant'></i> Dishes</a></li>
+                <li><a href="#" data-view="categories"><i class='bx bx-category'></i> Categories</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class='bx bx-log-out'></i> Logout</button>
+        </nav>
+
+        <main class="dashboard-content">
+        <!-- Dishes View -->
+        <section id="dishesView" class="view-section active">
+            <div class="view-header">
+                <h2>Manage Dishes</h2>
+                <div class="header-actions">
+                    <div class="search-container-admin">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="adminDishSearch" placeholder="Search dishes...">
+                    </div>
+                    <button class="btn-primary" onclick="openDishModal()"><i class='bx bx-plus'></i> Add Dish</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Best Seller</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dishesTableBody">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Categories View -->
+        <section id="categoriesView" class="view-section">
+            <div class="view-header">
+                <h2>Manage Categories</h2>
+                <div class="header-actions">
+                    <div class="search-container-admin">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="adminCategorySearch" placeholder="Search categories...">
+                    </div>
+                    <button class="btn-primary" onclick="openCategoryModal()"><i class='bx bx-plus'></i> Add Category</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Order Index</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesTableBody">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <!-- Dish Modal -->
+    <div id="dishModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('dishModal')">&times;</span>
+            <h3 id="dishModalTitle">Add Dish</h3>
+            <form id="dishForm">
+                <input type="hidden" id="dishId">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="dishName" required>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="dishPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="dishCategory" required>
+                        <!-- Loaded via JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea id="dishDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image (Max 5MB)</label>
+                    <input type="file" id="dishImage" accept="image/*">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="dishBestSeller">
+                    <label for="dishBestSeller">Mark as Best Seller</label>
+                </div>
+                <button type="submit" class="btn-primary w-100" id="saveDishBtn">Save Dish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('categoryModal')">&times;</span>
+            <h3 id="categoryModalTitle">Add Category</h3>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Order Index (Smaller number appears first)</label>
+                    <input type="number" id="categoryOrder" value="0">
+                </div>
+                <button type="submit" class="btn-primary w-100">Save Category</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
